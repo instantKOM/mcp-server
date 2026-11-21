@@ -15,7 +15,7 @@
 # =============================================================================
 # Stage 1: Build
 # =============================================================================
-FROM node:22-alpine AS builder
+FROM node:22.23.5-alpine AS builder
 
 # Reproduce the repo-relative layout the `file:` dependency expects.
 WORKDIR /build
@@ -47,7 +47,7 @@ RUN npm ci --no-audit --no-fund && npm run build
 # =============================================================================
 # Stage 2: Runtime
 # =============================================================================
-FROM node:22-alpine
+FROM node:22.23.5-alpine
 
 # Version metadata (set by CI/CD; surfaced to Sentry release tagging).
 ARG BRANCH_NAME=local
