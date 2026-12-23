@@ -63,6 +63,8 @@ const IGNORED_PREFIXES = [
   'api/qr',             // QR code generator (image endpoint)
   'trk',                // Tracking pixel/redirect
   'v1/early-access',    // Public signup form, not user-facing MCP
+  'v1/blog-newsletter', // Public blog.instantkom.de newsletter form, not user-facing MCP
+  'v1/internal/blog-newsletter', // PHP cron -> NestJS blog newsletter maintenance bridge (not user-facing)
   'v1/conversion-tracking/webhook', // Inbound webhook, not MCP-relevant
   'v1/channels/',       // Channel-scoped sub-endpoints (duplicates of /v1/tickets etc.)
   'public/instantchat', // Anonymous visitor website-chat endpoints, not integrator MCP tools (Issue #3643)
