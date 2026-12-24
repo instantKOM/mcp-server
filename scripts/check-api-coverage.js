@@ -79,6 +79,7 @@ const IGNORED_ENDPOINTS = [
   // Private IP+monitoring-token exports for Ops Hub; never exposed as MCP tools.
   'GET /internal/ops/insights',
   'GET /internal/ops/users',
+  'GET /internal/ops/blog-newsletter', // Private Ops Hub status query, not an MCP tool
   // Root info endpoint
   'GET /',
   'GET ',
