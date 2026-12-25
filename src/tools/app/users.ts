@@ -19,7 +19,9 @@ export async function getCurrentUser(apiClient: ApiClient): Promise<any> {
 }
 
 export async function updateCurrentUser(apiClient: ApiClient, args: any): Promise<any> {
-  const response = await apiClient.put('/v1/users/me', args);
+  // Only the fields named in the inputSchema leave this tool.
+  const { firstName, lastName, phone } = args ?? {};
+  const response = await apiClient.put('/v1/users/me', { firstName, lastName, phone });
 
   return {
     content: [
@@ -59,8 +61,8 @@ export const userTools = [
     inputSchema: {
       type: 'object',
       properties: {
-        name: { type: 'string', description: 'Full name' },
-        email: { type: 'string', description: 'Email address' },
+        firstName: { type: 'string', description: 'First name' },
+        lastName: { type: 'string', description: 'Last name' },
         phone: { type: 'string', description: 'Phone number' },
       },
     },
