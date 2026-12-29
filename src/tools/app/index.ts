@@ -17,6 +17,7 @@ export * from './shortlinks.js';
 export * from './feeds.js';
 export * from './polls.js';
 export * from './tickets.js';
+export * from './voice-calls.js';
 export * from './api-keys.js';
 export * from './account.js';
 export * from './ai.js';
@@ -57,6 +58,7 @@ import { shortLinkTools } from './shortlinks.js';
 import { feedTools } from './feeds.js';
 import { pollTools } from './polls.js';
 import { ticketTools } from './tickets.js';
+import { voiceCallTools } from './voice-calls.js';
 import { apiKeyTools } from './api-keys.js';
 import { accountTools } from './account.js';
 import { aiTools } from './ai.js';
@@ -83,7 +85,8 @@ import { messageEventTools } from './message-events.js';
 import { superWidgetTools } from './super-widgets.js';
 import { webhookTools } from './webhooks.js';
 
-export const appTools = [
+/** Every app tool with a handler, including those not offered yet. */
+export const registeredAppTools = [
   ...channelTools,
   ...contactTools,
   ...messageTools,
@@ -98,6 +101,7 @@ export const appTools = [
   ...feedTools,
   ...pollTools,
   ...ticketTools,
+  ...voiceCallTools,
   ...apiKeyTools,
   ...accountTools,
   ...aiTools,
@@ -124,3 +128,12 @@ export const appTools = [
   ...superWidgetTools,
   ...webhookTools,
 ];
+
+/**
+ * App tools a client is offered. The phone assistant is left out until it is
+ * on sale: this package is public and knows no feature flag. To launch, drop
+ * this filter and `hidden` from the `calls` commands of the CLI.
+ */
+export const appTools = registeredAppTools.filter(
+  (tool) => !voiceCallTools.some(({ name }) => name === tool.name),
+);

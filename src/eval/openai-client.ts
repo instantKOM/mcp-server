@@ -8,6 +8,7 @@
  * the shared `parseModelAnswer`.
  */
 
+import { getOpenAIStoreOption } from './openai-store.cjs';
 import { parseModelAnswer } from './parse.js';
 import type { LlmClient, LlmMessage, LlmResponse } from './types.js';
 
@@ -38,9 +39,7 @@ export class OpenAiLlmClient implements LlmClient {
 
     const res = await client.chat.completions.create({
       model: this.model,
-      store: /^https:\/\/(?:[a-z0-9-]+\.)?api\.openai\.com(?::443)?(?:\/|$)/i.test(client.baseURL)
-        ? false
-        : undefined,
+      store: getOpenAIStoreOption(client.baseURL),
       max_tokens: this.maxTokens,
       messages: messages.map((m) => ({ role: m.role, content: m.content })),
     });

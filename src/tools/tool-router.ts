@@ -16,7 +16,7 @@ import * as internalHandlers from './internal/index.js';
 
 // Import tool definition arrays
 import { publicTools } from './public/index.js';
-import { appTools } from './app/index.js';
+import { registeredAppTools } from './app/index.js';
 import { adminTools } from './admin/index.js';
 import { internalTools } from './internal/index.js';
 
@@ -120,7 +120,7 @@ function autoRegister(
  */
 function registerTools() {
   autoRegister(publicTools, publicHandlers, 'public');
-  autoRegister(appTools, appHandlers, 'app');
+  autoRegister(registeredAppTools, appHandlers, 'app');
   autoRegister(adminTools, adminHandlers, 'admin');
   autoRegister(internalTools, internalHandlers, 'internal');
 }
