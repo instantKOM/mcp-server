@@ -91,6 +91,8 @@ const IGNORED_ENDPOINTS = [
   'GET /.well-known/agent-card.json',
   // Channel hard-delete is intentionally Admin API only and must not be exposed via MCP.
   'DELETE /admin/channels/:param',
+  // Pilot approval requires a human admin session and must never be an MCP tool.
+  'POST /admin/voice-pilots/:param/approve',
   // One-click unsubscribe is a mail-client callback with an opaque token, not an MCP tool.
   'POST /v1/mail-unsubscribe/:param',
   // Admin demo endpoints: browser-only canary page, media streaming makes no sense as MCP tool.

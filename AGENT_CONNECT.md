@@ -72,7 +72,7 @@ with `Authorization: Bearer <your-key>`.
 > ### [PLACEHOLDER] MCP endpoint URL
 > The production gateway URL is **not finalized yet**. Until it is confirmed,
 > this doc uses the same clearly-labelled placeholder as the landing page
-> (issue #5216, `services/start/specifics/mcp.php`):
+> (issue #5216, `services/landing/src/data/mcp.ts`):
 >
 > ```
 > https://api.instantkom.app/mcp
